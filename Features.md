@@ -1,0 +1,95 @@
+# Features
+
+The phone screen and the web settings page (`http://PHONE-IP:5001/camera`) share one look (black with green accents,
+the version at the top right) and the same sections. Sections fold away with a click on their header.
+
+![The web settings page](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/web-page.png)
+
+## Status
+
+A status card shows the state with a pulsing dot (**Streaming**, **Stopped** or **Heat protection** in red), the
+resolution, uptime and viewer count, large fps and Mbps figures, and nine tiles:
+
+| Tile | Shows |
+|---|---|
+| Battery | Level and charging state, with a battery bar (amber below 40%, red below 20% or when falling) |
+| Wi-Fi | Signal as 4 bars |
+| Temp | **Healthy** or **Unstable** badge (see [[Heat and power]]) |
+| CPU phone / CPU app | Whole-phone and app CPU with meters |
+| Memory | App memory against the 1536 MB limit |
+| Engine | **Fast** (the low-latency engine) or **Safe mode** (the fallback MP4 engine, 1080p cap) |
+| Latency | Sensor-to-encoded delay inside the phone (about 100-115 ms at 4K) |
+| Into battery / Battery draw | Watts into the battery while charging, or the phone's draw on battery, on a 0-15 W bar |
+
+![Status card](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/web-status.png)
+
+An amber notice appears while the default login (admin / admin) is in use, and a red one for heat. On the web page,
+hover or tap a tile or a small (i) icon for an explanation.
+
+![Hover notes](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/web-tooltip.png)
+
+## Video
+
+Resolution and frame rate (up to 3840 x 2160 at 30 fps), bitrate (auto or 1-24 Mbps), and **High BW**, which unlocks up
+to 60 Mbps (needs 5 GHz Wi-Fi or USB). Start/Stop stream. **Stream addresses** opens a pop-up with every address to
+copy: Wi-Fi and USB stream, this page over USB, and the live log.
+
+![Stream addresses](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/web-stream-addresses.png)
+
+Changing the resolution or bitrate restarts the stream; viewers reconnect within a second or two. Keyframes come every
+second. Microphone audio (AAC, 48 kHz mono) can be added on the phone or with `audio=on`.
+
+## Camera
+
+Automatic focus, exposure and white balance, each with its own Auto box and slider, and **Focus once and lock**. Leave
+everything on Auto for a camera that follows the daylight. The **flashlight** works only while streaming and switches
+itself off after 30 seconds, because the LED heats the phone quickly and cannot be dimmed on this phone.
+
+## Power
+
+**Black out the phone screen**, and **Power-saving camera features**: stabilization off (for a fixed mount) and focus
+held once it has settled. Untick the box to choose each.
+
+## The phone screen
+
+![The phone app: camera area on the left, settings panel on the right](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/phone-screen.png)
+
+The whole settings panel, every section open (stitched from screenshots; the phone's address replaced with PHONE-IP):
+
+![Every section of the phone's settings panel](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/phone-settings.png)
+
+While streaming, the phone screen is black (zero brightness, black OLED pixels) and the camera preview is off, whatever
+you change on the web page. The main screen holds Start/Stop, the status card, **Show camera picture (60 s)**, **Black
+out the screen now** and any warning. Video, Camera (with the flashlight), Power, Network and login, and Details and log
+fold away.
+
+- Tap the black screen to read the status for 15 seconds.
+- **Show camera picture (60 s)**, or touching a camera control, shows the picture until 60 seconds after your last touch.
+- **Black out the screen now** ends it at once.
+
+The preview can only start or stop while the stream is stopped (changing it mid-stream stalled the 4K pipeline), so each
+of these restarts the stream once, a gap of a second or two for the NVR. Keeping the preview running behind the black
+screen was measured and rejected: it doubled the app's CPU use. The short chirp at each start and stop is Windows' own
+recording sound; it follows the phone's Ringer + notifications volume.
+
+## Login and security
+
+One login protects the stream, the settings page, `/status`, the log and snapshots. It uses Digest authentication (the
+password itself is never sent). Change it on the settings page, on the phone (Network and login), or over USB with
+`tools\Set-Camera-Login.cmd`. An empty password resets it to admin / admin. Web changes need a custom header, so another
+website cannot change settings through your browser. Requests over the USB cable need no login. Traffic is not
+encrypted: use a network you trust.
+
+## Endpoints
+
+| What | Address |
+|---|---|
+| Stream (Wi-Fi) | `rtsp://PHONE-IP:8554/live` |
+| Stream (USB) | `rtsp://127.0.0.1:8020/live` |
+| Settings page | `http://PHONE-IP:5001/camera` (USB: `http://127.0.0.1:8020/camera`) |
+| Health (JSON) | `http://PHONE-IP:5001/status` |
+| Live log | `http://PHONE-IP:5001/log` |
+| Snapshot | `/snapshot.jpg` (off by default; not possible on the Lumia 950 while recording) |
+
+Optional extras, off by default: RTP over UDP (TCP is more reliable on Wi-Fi), snapshots, Basic authentication for old
+NVRs. See the README for the full list of settings that can be sent over USB.

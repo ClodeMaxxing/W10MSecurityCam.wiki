@@ -1,1 +1,49 @@
-Welcome to the W10MSecurityCam wiki!
+# W10MSecurityCam
+
+W10MSecurityCam turns a **Microsoft Lumia 950 (Windows 10 Mobile)** into an always-on network security camera. It
+serves an **RTSP** stream (H.264 video, optional AAC audio) that an NVR such as Frigate, Blue Iris or Synology
+Surveillance Station, or a player such as VLC, can pull over the home Wi-Fi or a USB cable. It started as a fork of
+LumiaCam and keeps its low-latency camera engine.
+
+![Web settings page: status card](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/web-status.png)
+
+**Current release:** [1.1 (build 1.9.29.0)](https://github.com/ClodeMaxxing/W10MSecurityCam/releases), pre-release
+while long-term soak and NVR testing run.
+
+## Is it for you?
+
+It fits if:
+- you have a **Lumia 950** (or 950 XL, untested) lying around and want to give it a second life as a camera;
+- you run, or plan to run, an **NVR or recorder that takes RTSP** (Frigate, Blue Iris, Synology, Home Assistant,
+  ffmpeg, VLC);
+- the phone can stay **indoors on a wall charger** with a view through a window or of a room, entrance or workshop;
+- you are happy to sideload an app with Windows Device Portal or `WinAppDeployCmd` (developer mode).
+
+It is **not** a fit if you need:
+- a battery-powered or outdoor camera (it must stay plugged in and the app must stay open on screen);
+- motion detection, recording or alerts on the phone itself (that is the NVR's job);
+- automatic start after a power cut (Windows 10 Mobile cannot start an app at boot; someone has to open it once);
+- encrypted transport (plain RTSP/HTTP with a Digest login: use a trusted network);
+- anything safety-critical. It is a hobby-grade camera with no warranty.
+
+## What it does
+
+- RTSP server with Digest login, 1080p to **4K30**, 1-24 Mbps (up to 60 Mbps in high bandwidth mode), keyframe every 1 s.
+- Streams over Wi-Fi (`rtsp://PHONE-IP:8554/live`) or the USB cable (`rtsp://127.0.0.1:8020/live`).
+- Camera controls: automatic or manual focus, exposure and white balance, focus once and lock, flashlight (30 s limit).
+- A web settings page and a matching phone screen with live status: fps, bitrate, viewers, battery, Wi-Fi, temperature
+  state, CPU, memory, engine, encoder latency and power in watts.
+- Power and heat safety nets: a black screen while streaming, power-saving camera options, and **heat protection**
+  that lowers the video and locks the flashlight when the phone gets too hot to charge.
+- Self-healing: stall watchdog, crash guards, safe mode, startup self-check.
+- PC tools for building, deploying, testing and **long-run soak monitoring** with graphs.
+
+## Pages
+
+- [[Installation]]
+- [[Features]] (with screenshots)
+- [[Running it as a camera]]
+- [[Heat and power]]
+- [[Tools]]
+- [[Soak testing]]
+- [[Troubleshooting and limits]]
