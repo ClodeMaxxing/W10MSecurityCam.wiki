@@ -74,11 +74,13 @@ recording sound; it follows the phone's Ringer + notifications volume.
 
 ## Login and security
 
-One login protects the stream, the settings page, `/status`, the log and snapshots. It uses Digest authentication (the
-password itself is never sent). Change it on the settings page, on the phone (Network and login), or over USB with
-`tools\Set-Camera-Login.cmd`. An empty password resets it to admin / admin. Web changes need a custom header, so another
-website cannot change settings through your browser. Requests over the USB cable need no login. Traffic is not
-encrypted: use a network you trust.
+One login protects the stream, the settings page, `/status`, the log, `/config` and snapshots, on every port, the USB
+cable included: any program or web page on the PC the phone is plugged into can reach the USB port. It uses Digest
+authentication (the password itself is never sent). Change it on the settings page, on the phone (Network and login),
+or over USB with `tools\Set-Camera-Login.cmd`. An empty password resets it to admin / admin; it is never removed. A
+forgotten password can be replaced on the phone. Changes need the header `X-Requested-With: W10MSecurityCam` and the
+phone's address as `Host`, so another website cannot change settings through your browser. Traffic is not encrypted:
+use a network you trust.
 
 ## Endpoints
 
@@ -92,4 +94,4 @@ encrypted: use a network you trust.
 | Snapshot | `/snapshot.jpg` (off by default; not possible on the Lumia 950 while recording) |
 
 Optional extras, off by default: RTP over UDP (TCP is more reliable on Wi-Fi), snapshots, Basic authentication for old
-NVRs. See the README for the full list of settings that can be sent over USB.
+NVRs. Every setting, and the fields that can be sent over USB, are on [[Settings Reference]].

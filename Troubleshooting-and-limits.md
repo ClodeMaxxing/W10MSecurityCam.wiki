@@ -4,7 +4,7 @@
 
 | Symptom | What to do |
 |---|---|
-| The install is refused ("same identity" or older version) | Each install needs a higher version number. Uninstall first, or install a newer build |
+| The install is refused (*same identity but different contents*, or an older version) | The version number is unchanged or lower. Install a newer release, or uninstall first (this resets the settings; the login is kept) |
 | `WinAppDeployCmd` asks for a PIN | Settings > For developers > Pair on the phone, then add `-pin PIN` |
 | The NVR cannot connect | Check the login in the address, choose TCP, check the phone's IP (fixed address in the router) |
 | The stream stops when the phone locks | Keep the app open; the black screen is not a lock. Do not press the power button |
@@ -13,18 +13,21 @@
 | Settings reset after two failed starts | The self-check cleared them (the log says SELF-CHECK). The login is kept |
 | A chirp at every stream start and stop | Windows' recording sound; turn down the phone's Ringer + notifications volume |
 | The web page says the default login is in use | Change it in the Login section |
+| Forgotten password | Set a new one on the phone (Network and login); an empty password resets it to admin / admin |
+| A USB tool or `127.0.0.1:8020` asks for a login, or says the phone refused it | Since 1.1.1 the USB cable needs the login too. Give the stream login (`-User`/`-Password` or `W10M_USER`/`W10M_PASSWORD`) |
 
 ## Known limits
 
-- Lumia 950 only (950 XL untested). Windows 10 Mobile build 10.0.15254 tested.
+- Lumia 950 only (950 XL untested). Tested only on Windows 10 Mobile 1709, OS build 10.0.15254.603 (ARM).
 - The app must stay open and on screen; no start at boot.
 - No temperature reading on Windows 10 Mobile; heat is inferred from paused charging.
 - The preview can only change while the stream is stopped, so showing or hiding the picture restarts the stream once.
 - No snapshots while recording on the Lumia 950.
 - Plain RTSP/HTTP (Digest login, no encryption); unicast only.
-- One phone camera user at a time: W10MSecurityCam and LumiaCam cannot both use it.
+- One phone camera user at a time: W10MSecurityCam, W10MWebCam (formerly LumiaCam) and W10MDashcam cannot use it at
+  the same time.
 
 ## Getting the log
 
 Open `http://PHONE-IP:5001/log` (it holds the current run and the end of the previous one), or run
-`tools\Get-Phone-Log.cmd` over USB. Include the log when reporting a problem.
+`tools\Get-Phone-Log.cmd` (USB first, then Wi-Fi). Both need the login. Include the log when reporting a problem.

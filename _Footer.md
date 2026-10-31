@@ -1,0 +1,1 @@
+W10MSecurityCam · fork of W10MWebCam (formerly LumiaCam) · MIT licence · sister apps: [W10MWebCam](https://github.com/ClodeMaxxing/W10MWebCam), [W10MDashcam](https://github.com/ClodeMaxxing/W10MDashcam) · hobby software, no warranty

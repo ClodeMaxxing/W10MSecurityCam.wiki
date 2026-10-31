@@ -9,9 +9,9 @@ committed); the scripts read it.
 | `Install-Only.cmd` | Reinstalls the last build |
 | `Soak-Monitor.ps1` | Long-run recorder with graphs: see [[Soak testing]] |
 | `Monitor-Portal.ps1` | Logs whole-phone CPU, GPU and battery from Device Portal once a minute to `tools\portal-monitor.csv`. Pair once with `-Pair PIN` |
-| `Get-Phone-Log.cmd` | Downloads the phone log to `tools\phone-log.txt` |
-| `Set-Camera-Login.cmd` | Sets or resets the stream login over USB |
-| `set-camera-config.ps1` | Sends settings over USB, for example `-Body "format=3840x2160@30&bitrate=12"` |
+| `Get-Phone-Log.cmd` | Downloads the phone log to `tools\phone-log.txt` (USB first, then Wi-Fi). Needs the login, like `set-camera-config.ps1` |
+| `Set-Camera-Login.cmd` | Sets or resets the stream login over USB (asks for the current login first; an empty new password resets it to admin / admin) |
+| `set-camera-config.ps1` | Sends settings over USB, for example `-Body "format=3840x2160@30&bitrate=12"`. Takes the current login with `-User`/`-Password` or `W10M_USER`/`W10M_PASSWORD`, otherwise asks |
 | `Test-RTSP.cmd`, `Test-USB-Video.cmd` | Play the stream for 15 s over Wi-Fi or USB, check it and save it |
 | `test-rtsp.ps1` | The RTSP test itself: `-Seconds`, `-User`/`-Password`, `-Udp`, `-NoSave`, `-Abrupt`, `-NoAudio` |
 | `check-http.ps1`, `check-snapshot.ps1` | Check the web endpoints, fetch snapshots |
@@ -28,5 +28,8 @@ session cookie outside the repository; `Soak-Monitor.ps1` then adds a GPU graph.
 
 `/camera/set` takes form fields such as `stream=start|stop|restart`, `format=WIDTHxHEIGHT@FPS`, `bitrate=MBPS|auto`,
 `camera=auto|manual`, `focus=auto|once|0-100`, `exposure=auto|MS`, `wb=auto|KELVIN`, `powersave=on|off`,
-`savepower=on|off`, `torch=on|off`, `audio=on|off`, `udp=on|off`, `user`, `password`. Over the network it needs the login
-and the header `X-Requested-With: W10MSecurityCam`; over the USB cable no login is needed.
+`savepower=on|off`, `torch=on|off`, `user`, `password`. It needs the login on every port, the USB cable included (any
+program or web page on the PC the phone is plugged into can reach the USB port), plus the header
+`X-Requested-With: W10MSecurityCam` and the phone's address as `Host` (127.0.0.1 or localhost over USB, an IP address
+over Wi-Fi). `/config` (USB only, same login and header) also takes `audio`, `udp`, `snapshot` and `basic`; see
+[[Settings Reference]].

@@ -1,12 +1,20 @@
-**W10MSecurityCam**
+**[[Home]]**
 
-- [[Home]]
+**Getting started**
 - [[Installation]]
-- [[Features]]
 - [[Running it as a camera]]
+
+**Using it**
+- [[Features]]
 - [[Heat and power]]
-- [[Tools]]
 - [[Soak testing]]
+
+**Help**
 - [[Troubleshooting and limits]]
 
-[Releases](https://github.com/ClodeMaxxing/W10MSecurityCam/releases) · [Changelog](https://github.com/ClodeMaxxing/W10MSecurityCam/blob/main/CHANGELOG.md)
+**Reference**
+- [[Settings Reference]]
+- [[Tools]]
+- [[Building from Source]]
+
+[Latest release](https://github.com/ClodeMaxxing/W10MSecurityCam/releases/latest) · [Changelog](https://github.com/ClodeMaxxing/W10MSecurityCam/blob/main/CHANGELOG.md)

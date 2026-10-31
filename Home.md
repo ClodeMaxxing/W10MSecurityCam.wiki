@@ -3,12 +3,24 @@
 W10MSecurityCam turns a **Microsoft Lumia 950 (Windows 10 Mobile)** into an always-on network security camera. It
 serves an **RTSP** stream (H.264 video, optional AAC audio) that an NVR such as Frigate, Blue Iris or Synology
 Surveillance Station, or a player such as VLC, can pull over the home Wi-Fi or a USB cable. It started as a fork of
-LumiaCam and keeps its low-latency camera engine.
+[W10MWebCam](https://github.com/ClodeMaxxing/W10MWebCam) (formerly LumiaCam) and keeps its low-latency camera engine.
 
 ![Web settings page: status card](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/web-status.png)
 
-**Current release:** [1.1 (build 1.9.29.0)](https://github.com/ClodeMaxxing/W10MSecurityCam/releases), pre-release
-while long-term soak and NVR testing run.
+**Latest release:** [1.1.1 (build 1.9.30.0)](https://github.com/ClodeMaxxing/W10MSecurityCam/releases/latest),
+ready-built (see [[Installation]]). Since 1.1.1 the login is needed over the USB cable too.
+
+## Compatibility
+
+| | |
+|---|---|
+| **Tested on** | **Microsoft Lumia 950** only |
+| **Windows 10 Mobile** | Version 1709 (Fall Creators Update), OS build **10.0.15254.603**, ARM |
+| **Unknown** | Lumia 950 XL and every other Windows 10 Mobile phone: nothing else has been tried |
+| **Minimum OS** | Windows 10 build 14393 (1607) in the package; only 15254 has been tested |
+| **PC** | A Windows PC with a browser to install the app, and an NVR or player that reads RTSP |
+
+Check your phone's build under *Settings > System > About* (OS build). Reports from other phones are welcome.
 
 ## Is it for you?
 
@@ -40,10 +52,18 @@ It is **not** a fit if you need:
 
 ## Pages
 
-- [[Installation]]
-- [[Features]] (with screenshots)
-- [[Running it as a camera]]
-- [[Heat and power]]
-- [[Tools]]
-- [[Soak testing]]
-- [[Troubleshooting and limits]]
+- Getting started: [[Installation]] · [[Running it as a camera]]
+- Using it: [[Features]] (with screenshots) · [[Heat and power]] · [[Soak testing]]
+- Help: [[Troubleshooting and limits]]
+- Reference: [[Settings Reference]] · [[Tools]] · [[Building from Source]]
+
+## The family
+
+W10MSecurityCam is one of three apps for old Lumia phones:
+
+- [W10MWebCam](https://github.com/ClodeMaxxing/W10MWebCam) (formerly LumiaCam) is the original: a low-latency 4K
+  webcam over USB or Wi-Fi. W10MSecurityCam forked from it at version 1.0, and its version 1.1 took back this app's
+  crash fix, power monitor, heat detection and camera controls.
+- [W10MDashcam](https://github.com/ClodeMaxxing/W10MDashcam) is a 4K dashcam, forked from W10MSecurityCam 1.1.
+
+Each has its own identity, so they install side by side, but only one of them can use the camera at a time.
