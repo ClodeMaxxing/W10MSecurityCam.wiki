@@ -52,7 +52,7 @@ held once it has settled. Untick the box to choose each.
 
 ## The phone screen
 
-![The phone app: camera area on the left, settings panel on the right](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/phone-screen.png)
+![The phone app streaming (1.3): Stop RTSP stream, the service pills, the status card](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/phone-screen-1.3.webp)
 
 The whole settings panel, every section open (stitched from screenshots; the phone's address replaced with PHONE-IP):
 
@@ -111,3 +111,20 @@ NVRs. Every setting, and the fields that can be sent over USB, are on [[Settings
 Under **Start/Stop RTSP stream** sit three pills that say what streams where, one line each: **RTSP Wi-Fi PHONE-IP:8554**
 (with its viewers), **RTSP USB 127.0.0.1:8020** (viewers) and **Web page ON/OFF**. The dots are green while streaming and
 grey when stopped; a tap opens *Network and login*, where the addresses and switches are.
+
+## Preview and black screen: one rule set
+
+The same rules run in W10MSecurityCam, W10MDashcam and W10MWebCam (`MainPage.Display.cs`, kept in step by Sync-Core):
+
+| Switch | Where | Default | What it does |
+|---|---|---|---|
+| **Preview on the phone** | Camera | Off | The picture while stopped, and while streaming unless the screen is blacked out. |
+| **Black screen while streaming** | Power | On | Black overlay, brightness 0, and the preview stopped. Tap the black screen to read the status for 15 s. |
+| **Keep the preview running behind the black screen** | Power | Off | The preview stays alive under the overlay, so a tap shows the picture at once. Costs CPU and heat (about twice the app's CPU); heat protection switches it off until charging resumes. |
+
+**Adjusting** (switching *Automatic* off, moving a slider, *Focus once*, *Show camera picture (60 s)*, or a tap on the dark
+preview area) lifts the black screen and shows the picture until 60 s after the last touch. The preview can only start or
+stop while no recording runs, so while streaming each change costs one stream restart (automatic ones at most once a
+minute, button presses always). A preview that disagrees with the black screen is fixed with one restart within a second,
+so the screen is never black with the preview still running unless the override above says so. The manual focus,
+exposure and white balance sliders are always on screen, greyed while automatic.
