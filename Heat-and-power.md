@@ -9,12 +9,14 @@ charging, and if it gets hotter Windows shows an overheating warning and closes 
 
 Windows 10 Mobile gives apps **no temperature reading**, and the frame rate does not show heat either (it stayed at 25
 fps while Windows warned of overheating). The app watches the charging state instead: if charging pauses (battery status
-"Idle") on a charger Windows reports as adequate, with the battery below 95%, for 20 seconds, the temperature reads
-**Unstable**.
+"Idle") on a charger Windows reports as adequate, with the battery below 95%, the Temp badge reads **Paused** (amber);
+after 20 seconds of that it reads **Hot** (red). A second signal, judged every second from the power reading: when the
+phone says "Charging" but the 5-minute average shows the battery draining (a PC USB port with 4K), the battery tile
+turns red and an amber **Charger insufficient** notice names the watts, on the phone, the web page and in `/status`.
 
 ## Heat protection
 
-When the temperature turns Unstable, heat protection switches on:
+When the temperature turns Hot, heat protection switches on (with a chime and a vibration; a short chime when it ends):
 
 - the screen goes black, the preview stops, stabilization turns off and focus is held;
 - the video drops to **1080p at 6 Mbps** (4K kept the phone hot; 1080p let charging resume within about 30 seconds);

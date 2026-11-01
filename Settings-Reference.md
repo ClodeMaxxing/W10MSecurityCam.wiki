@@ -15,7 +15,7 @@ while streaming restarts the stream; viewers reconnect within a second or two.
 | **Keyframe every** (phone only) | 0.5, 1, 2, 3, 4 s | 2 s | The keyframe interval asked of the encoder. The Lumia 950's encoder sends one every second anyway at longer settings. |
 | **Microphone audio (AAC)** (phone only, or `audio=on`) | On / Off | Off | Adds an AAC track (48 kHz mono). The camera restarts; the first time, the phone asks for the microphone. Not in safe mode. |
 
-Also under Video, not settings: **Start streaming** / **Stop streaming** on the phone, **Start stream** / **Stop
+Also under Video, not settings: **Start RTSP stream** / **Stop RTSP stream** on the phone (with the service pills under it: RTSP over Wi-Fi, RTSP over USB, web page), **Start stream** / **Stop
 stream**, **Stream addresses** and (in safe mode) **Return to normal mode** on the web page.
 
 ## Camera
@@ -55,7 +55,7 @@ characters; the user name may use letters, digits and `. _ -`). The browser asks
 
 ## Over USB: /config
 
-`http://127.0.0.1:8020/config` only answers over the USB cable. Like everything else it needs the login, over USB too:
+`http://127.0.0.1:8020/config` only answers over the USB cable. A POST needs the login (and the current password for a login change), over USB too; a GET is view only:
 any program or web page on the PC the phone is plugged into can reach the USB port. A GET shows the current values and
 the formats the camera offers. A POST with form fields changes them; it also needs the header
 `X-Requested-With: W10MSecurityCam` and `127.0.0.1` or `localhost` as `Host`. `tools\set-camera-config.ps1` does this

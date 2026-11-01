@@ -7,9 +7,16 @@ Surveillance Station, or a player such as VLC, can pull over the home Wi-Fi or a
 
 ![Web settings page: status card](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/web-status.png)
 
-**Latest release:** [1.2 (build 1.9.31.0)](https://github.com/ClodeMaxxing/W10MSecurityCam/releases/latest),
-ready-built (see [[Installation]]). Since 1.1.1 the login is needed over the USB cable too; since 1.2 a new password
+**Latest release:** [1.3 (build 1.9.33.0)](https://github.com/ClodeMaxxing/W10MSecurityCam/releases/latest),
+ready-built (see [[Installation]]). Since 1.1.1 changes need the login over the USB cable too; since 1.2 a new password
 needs at least 8 characters.
+
+**New in 1.3** (feature parity with W10MWebCam and W10MDashcam): the battery tile turns red the moment the battery drains
+on a "Charging" phone (PC USB port), with a charger-insufficient notice; a three-level Temp badge; a chime and vibration
+for heat protection; service pills under the start button; web, log and stats page switches with a new stats page
+(`/stats`); the pages are readable without the login (changes need it, and a login change needs the current password);
+the addresses follow network changes; a Return to normal mode button on the phone. Details in the
+[changelog](https://github.com/ClodeMaxxing/W10MSecurityCam/blob/main/CHANGELOG.md).
 
 ## Compatibility
 

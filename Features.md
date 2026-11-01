@@ -14,7 +14,7 @@ resolution, uptime and viewer count, large fps and Mbps figures, and nine tiles:
 |---|---|
 | Battery | Level and charging state, with a battery bar (amber below 40%, red below 20% or when falling) |
 | Wi-Fi | Signal as 4 bars |
-| Temp | **Healthy** or **Unstable** badge (see [[Heat and power]]) |
+| Temp | **Healthy**, **Paused** (amber, charging just paused), **Hot** or **Protect** (red) badge (see [[Heat and power]]) |
 | CPU phone / CPU app | Whole-phone and app CPU with meters |
 | Memory | App memory against the 1536 MB limit |
 | Engine | **Fast** (the low-latency engine) or **Safe mode** (the fallback MP4 engine, 1080p cap) |
@@ -97,10 +97,17 @@ at once; more get "503 Busy, try again".
 |---|---|
 | Stream (Wi-Fi) | `rtsp://PHONE-IP:8554/live` |
 | Stream (USB) | `rtsp://127.0.0.1:8020/live` |
-| Settings page | `http://PHONE-IP:5001/camera` (USB: `http://127.0.0.1:8020/camera`) |
+| Settings page | `http://PHONE-IP:5001/camera` or just `http://PHONE-IP:5001` (USB: `http://127.0.0.1:8020/camera`); readable without the login, changes need it |
 | Health (JSON) | `http://PHONE-IP:5001/status` |
-| Live log | `http://PHONE-IP:5001/log` |
+| Live log | `http://PHONE-IP:5001/log` (with the *Log page* switch on) |
+| Stats | `http://PHONE-IP:5001/stats`, graphs of the last 12 hours (with the *Stats page* switch on) |
 | Snapshot | `/snapshot.jpg` (off by default; not possible on the Lumia 950 while recording) |
 
 Optional extras, off by default: RTP over UDP (TCP is more reliable on Wi-Fi), snapshots, Basic authentication for old
 NVRs. Every setting, and the fields that can be sent over USB, are on [[Settings Reference]].
+
+## Service pills (1.3)
+
+Under **Start/Stop RTSP stream** sit three pills that say what streams where, one line each: **RTSP Wi-Fi PHONE-IP:8554**
+(with its viewers), **RTSP USB 127.0.0.1:8020** (viewers) and **Web page ON/OFF**. The dots are green while streaming and
+grey when stopped; a tap opens *Network and login*, where the addresses and switches are.

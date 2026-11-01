@@ -8,7 +8,7 @@
 | `WinAppDeployCmd` asks for a PIN | Settings > For developers > Pair on the phone, then add `-pin PIN` |
 | The NVR cannot connect | Check the login in the address, choose TCP, check the phone's IP (fixed address in the router) |
 | The stream stops when the phone locks | Keep the app open; the black screen is not a lock. Do not press the power button |
-| Temperature shows Unstable | The phone is too hot to charge. Lower resolution or bitrate, give it air, keep it out of the sun |
+| Temperature shows Hot (or Paused) | The phone is too hot to charge. Lower resolution or bitrate, give it air, keep it out of the sun |
 | Engine shows Safe mode | The encoder stalled twice or the app crashed. Press **Return to normal mode** on the web page |
 | Settings reset after two failed starts | The self-check cleared them (the log says SELF-CHECK). The login is kept |
 | A chirp at every stream start and stop | Windows' recording sound; turn down the phone's Ringer + notifications volume |
