@@ -18,7 +18,7 @@ turns red and an amber **Charger insufficient** notice names the watts, on the p
 
 When the temperature turns Hot, heat protection switches on (with a chime and a vibration; a short chime when it ends):
 
-- the screen goes black, the preview stops, stabilization turns off and focus is held;
+- the screensaver goes on, the preview stops (Preview on always included) and stabilization turns off;
 - the video drops to **1080p at 6 Mbps** (4K kept the phone hot; 1080p let charging resume within about 30 seconds);
 - the flashlight is switched off and locked;
 - the status shows **Heat protection** with red warnings on the phone and the web page.
@@ -26,6 +26,14 @@ When the temperature turns Hot, heat protection switches on (with a chime and a 
 After 30 seconds of charging again, and at least 3 minutes in protection, your own settings come back (the flashlight
 stays off but can be used again). If the phone overheats very quickly Windows may still close the app first; it then
 restarts into heat protection.
+
+### The Heat protection switch
+
+**Heat protection** under *Power* (on by default, since 1.4) turns the intervention off. Switching it off asks first,
+because a hot phone on a weak charger then keeps full video and the screen as set, and drains until it dies. With it
+off, a hot phone gets a distinct **HOT, no protection** warning instead: the Temp badge, a red line under the switch,
+the web page, the log and a chime; nothing else is changed. `heatprotect=on|off` over `/config` and `/camera/set`
+does the same without the question.
 
 ## Power figures
 
@@ -42,6 +50,6 @@ shows the draw. The reading is a 5-minute average that restarts whenever the cha
 ## What an app cannot do
 
 On Windows 10 Mobile an app cannot stop or limit charging, switch Battery Saver on, read temperatures or change the CPU
-speed. It can only use less power itself: lower resolution, frame rate and bitrate, the black screen, and the
-power-saving camera options. A smart plug that cuts the charger between about 40% and 80% would protect the battery of
+speed. It can only use less power itself: lower resolution, frame rate and bitrate, the screensaver, the preview off
+and stabilization off. A smart plug that cuts the charger between about 40% and 80% would protect the battery of
 a phone that stays plugged in for months; it is an idea, not part of the app.

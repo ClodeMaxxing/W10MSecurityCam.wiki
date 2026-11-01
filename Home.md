@@ -53,8 +53,9 @@ It is **not** a fit if you need:
 - Camera controls: automatic or manual focus, exposure and white balance, focus once and lock, flashlight (30 s limit).
 - A web settings page and a matching phone screen with live status: fps, bitrate, viewers, battery, Wi-Fi, temperature
   state, CPU, memory, engine, encoder latency and power in watts.
-- Power and heat safety nets: a black screen while streaming, power-saving camera options, and **heat protection**
-  that lowers the video and locks the flashlight when the phone gets too hot to charge.
+- Power and heat safety nets: a screensaver while streaming, image stabilization off for a fixed mount, and **heat
+  protection** (a switch, on by default) that lowers the video and locks the flashlight when the phone gets too hot
+  to charge.
 - Self-healing: stall watchdog, crash guards, safe mode, startup self-check.
 - PC tools for building, deploying, testing and **long-run soak monitoring** with graphs.
 
