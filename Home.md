@@ -7,8 +7,9 @@ Surveillance Station, or a player such as VLC, can pull over the home Wi-Fi or a
 
 ![Web settings page: status card](https://raw.githubusercontent.com/wiki/ClodeMaxxing/W10MSecurityCam/images/web-status.png)
 
-**Latest release:** [1.1.1 (build 1.9.30.0)](https://github.com/ClodeMaxxing/W10MSecurityCam/releases/latest),
-ready-built (see [[Installation]]). Since 1.1.1 the login is needed over the USB cable too.
+**Latest release:** [1.2 (build 1.9.31.0)](https://github.com/ClodeMaxxing/W10MSecurityCam/releases/latest),
+ready-built (see [[Installation]]). Since 1.1.1 the login is needed over the USB cable too; since 1.2 a new password
+needs at least 8 characters.
 
 ## Compatibility
 

@@ -26,9 +26,18 @@ The signing key (`W10MSecurityCam/W10MSecurityCam_TemporaryKey.pfx`) isn't in th
 
 Clone the repository, put the phone's IP address in `tools\phone-ip.txt` (one line, not committed), and run
 `tools\Build-And-Deploy.cmd`: it builds Release ARM and installs over USB, falling back to Wi-Fi. `tools\Install-Only.cmd`
-reinstalls the last build. **Bump the version in `W10MSecurityCam/Package.appxmanifest` and
-`Properties/AssemblyInfo.cs` for every install**, or the phone refuses a package with the same identity but different
-contents. The other scripts are on [[Tools]].
+reinstalls the last build. The script finds Visual Studio 2019's MSBuild with vswhere (the 2019 Community path if
+vswhere is missing) and writes the one it used to its log. **Bump the version in
+`W10MSecurityCam/Package.appxmanifest` and `Properties/AssemblyInfo.cs` for every install**, or the phone refuses a
+package with the same identity but different contents. The other scripts are on [[Tools]].
+
+## Shared code
+
+Some source files are shared with [W10MDashcam](https://github.com/ClodeMaxxing/W10MDashcam) and
+[W10MWebCam](https://github.com/ClodeMaxxing/W10MWebCam). With the three repositories side by side (default
+`C:\Claude\...`, or `-SecurityCam`, `-Dashcam` and `-WebCam`), `tools\Sync-Core.ps1` compares them and exits with 1
+when one has drifted; `-Fix -From APP` copies that app's copy over the others (the namespace renamed, each file keeps
+its line endings). Files with intended differences are listed in the script and are never copied.
 
 ## More
 

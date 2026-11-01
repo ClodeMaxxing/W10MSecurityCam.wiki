@@ -82,6 +82,15 @@ forgotten password can be replaced on the phone. Changes need the header `X-Requ
 phone's address as `Host`, so another website cannot change settings through your browser. Traffic is not encrypted:
 use a network you trust.
 
+A new password needs at least 8 characters (a shorter one set before 1.2 keeps working until you change it). After 5
+wrong logins from one address within a minute, that address is refused for 30 seconds (the web pages answer
+`429 Too Many Requests`, the stream 401). The login challenge is renewed every 5 minutes; browsers, VLC and NVRs take
+the new one by themselves without asking for the password. The pages cannot be shown inside a frame on another site.
+
+The RTSP ports take 8 connections at once, the last one only from the PC over USB. A connection that has not started
+playing is closed when it sends no complete request for 30 seconds. The web port (5001) answers at most 16 connections
+at once; more get "503 Busy, try again".
+
 ## Endpoints
 
 | What | Address |

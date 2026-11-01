@@ -20,7 +20,7 @@ From the **[latest release](https://github.com/ClodeMaxxing/W10MSecurityCam/rele
 
 | File | What it is |
 |---|---|
-| `W10MSecurityCam_<package version>_ARM.appx` | The app (the package version has four parts, for example 1.9.30.0 for release 1.1.1) |
+| `W10MSecurityCam_<package version>_ARM.appx` | The app (the package version has four parts, for example 1.9.31.0 for release 1.2) |
 | `Dependencies\Microsoft.NET.Native.Framework.1.7.appx` | Required: .NET Native framework 1.7 (ARM) |
 | `Dependencies\Microsoft.NET.Native.Runtime.1.7.appx` | Required: .NET Native runtime 1.7 (ARM) |
 | `Dependencies\Microsoft.VCLibs.ARM.14.00.appx` | Required: Visual C++ runtime 14.00 (ARM), for the native encoder sink |
@@ -70,7 +70,8 @@ identity, so it installs beside [W10MWebCam](https://github.com/ClodeMaxxing/W10
 1. Open **W10MSecurityCam** on the phone and allow the camera (and the microphone if you turn audio on later).
 2. It starts streaming by itself after a few seconds and blacks out the screen.
 3. Open `http://PHONE-IP:5001/camera` on the PC and sign in with **admin / admin**.
-4. **Change the login** in the Login section. Your browser asks you to sign in again.
+4. **Change the login** in the Login section (the new password needs 8-64 characters). Your browser asks you to sign
+   in again.
 5. Add the camera to the NVR: `rtsp://USER:PASSWORD@PHONE-IP:8554/live`. Choose TCP if the NVR asks.
 
 Quick check from the PC: `ffplay -rtsp_transport tcp rtsp://USER:PASSWORD@PHONE-IP:8554/live`, or open the address in VLC.

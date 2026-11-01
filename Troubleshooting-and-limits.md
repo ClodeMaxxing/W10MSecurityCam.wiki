@@ -15,6 +15,11 @@
 | The web page says the default login is in use | Change it in the Login section |
 | Forgotten password | Set a new one on the phone (Network and login); an empty password resets it to admin / admin |
 | A USB tool or `127.0.0.1:8020` asks for a login, or says the phone refused it | Since 1.1.1 the USB cable needs the login too. Give the stream login (`-User`/`-Password` or `W10M_USER`/`W10M_PASSWORD`) |
+| A new password is refused ("needs at least 8 characters") | Since 1.2 a new password needs 8-64 characters. A shorter one set before keeps working until you change it |
+| "Too many wrong logins - try again in 30 seconds" (429), or the NVR is refused although the login is now right | 5 wrong logins from one address within a minute lock that address out for 30 seconds. Wait 30 s and use the right login |
+| VLC or the NVR is disconnected after 30 s without playing | A connection that has not started playing is closed when it sends no complete request for 30 seconds. Since 1.2 this frees the place for other clients. Connect again and start playing; a playing stream is not affected |
+| The NVR is refused: "too many connections" in the log | The RTSP ports take 8 connections, the last one only from the PC over USB, so Wi-Fi clients get 7. Close streams you don't need (record and detect streams count separately) |
+| The web page says "Busy, try again" (503) | More than 16 connections to port 5001 at once. Close other tabs or monitoring tools polling the phone |
 
 ## Known limits
 

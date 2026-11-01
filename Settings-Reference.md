@@ -48,9 +48,9 @@ Heat protection forces the power-saving options on and lowers the video to 1080p
 | **Start streaming when the app opens** | On / Off | On | Starts the stream by itself after the app opens (skipped once after a crash while starting). |
 | **Allow RTP over UDP** | On / Off | Off | Lets clients that ask for UDP get it. TCP is more reliable on Wi-Fi. |
 | **Snapshots at /snapshot.jpg** | On / Off | Off | A still from `/snapshot.jpg`. Not possible on the Lumia 950 while it records. |
-| **Login (stream and web page)**: user name, new password, **Save login** | User name and password | admin / admin | One login for the stream, the web page, `/status`, the log, `/config` and snapshots, over Wi-Fi and USB. An empty password resets it to admin / admin; it is never turned off. |
+| **Login (stream and web page)**: user name, new password, **Save login** | User name and password | admin / admin | One login for the stream, the web page, `/status`, the log, `/config` and snapshots, over Wi-Fi and USB. A new password needs at least 8 characters (a shorter one set before 1.2 keeps working). An empty password resets it to admin / admin; it is never turned off. |
 
-On the web page the **Login** section has *User name*, *New password*, *Repeat password* and **Change login** (4-64
+On the web page the **Login** section has *User name*, *New password*, *Repeat password* and **Change login** (8-64
 characters; the user name may use letters, digits and `. _ -`). The browser asks you to sign in again afterwards.
 
 ## Over USB: /config
@@ -63,7 +63,7 @@ the formats the camera offers. A POST with form fields changes them; it also nee
 
 | Field | Values |
 |---|---|
-| `user`, `password` | The new login. An empty `password` resets it to admin / admin |
+| `user`, `password` | The new login (a new password needs at least 8 characters). An empty `password` resets it to admin / admin |
 | `basic` | `on` / `off`: also accept Basic authentication, for old NVRs (default off) |
 | `stream` | `start`, `stop`, `restart` |
 | `engine` | `normal`: leave safe mode |
