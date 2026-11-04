@@ -34,6 +34,8 @@ because a hot phone on a weak charger then keeps full video and the screen as se
 off, a hot phone gets a distinct **HOT, no protection** warning instead: the Temp badge, a red line under the switch,
 the web page, the log and a chime; nothing else is changed. `heatprotect=on|off` over `/config` and `/camera/set`
 does the same without the question.
+Switching it off while protection is running puts your own settings back at once (one stream restart; before 1.4.1
+they only came back once charging resumed). Protection also ends when the battery is full and resting on the charger.
 
 ## Power figures
 

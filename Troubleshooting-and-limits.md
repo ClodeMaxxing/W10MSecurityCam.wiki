@@ -9,6 +9,8 @@
 | The NVR cannot connect | Check the login in the address, choose TCP, check the phone's IP (fixed address in the router) |
 | The stream stops when the phone locks | Keep the app open; the black screen is not a lock. Do not press the power button |
 | Temperature shows Hot (or Paused) | The phone is too hot to charge. Lower resolution or bitrate, give it air, keep it out of the sun |
+| The picture is blurred (sharp for a second after each start) | The focus was locked at the lens's nearest point (lights look like round discs). 1.4.1 switches such a saved focus back to automatic when the app opens; otherwise set Focus to Auto under Camera |
+| Stuck at 1080p | Heat protection is on (switch it off under Power for your settings back at once), or Safe mode is running. Before 1.4.1 Safe mode's 1080p could be saved as your resolution: pick 4K once under Video |
 | Engine shows Safe mode | The encoder stalled twice or the app crashed. Press **Return to normal mode** on the web page |
 | Settings reset after two failed starts | The self-check cleared them (the log says SELF-CHECK). The login is kept |
 | A chirp at every stream start and stop | Windows' recording sound; turn down the phone's Ringer + notifications volume |

@@ -38,7 +38,7 @@ locked during heat protection. With the stream stopped the preview carries the L
 
 | Setting (phone and web page) | Choices | Default | What it does |
 |---|---|---|---|
-| **Heat protection** | On / Off | On | When the phone is hot: 1080p / 6 Mbps, screensaver on, preview and stabilization off, flashlight locked, until it charges normally again. Off asks first; off and hot, a *HOT, no protection* warning and nothing else. |
+| **Heat protection** | On / Off | On | When the phone is hot: 1080p / 6 Mbps, screensaver on, preview and stabilization off, flashlight locked, until it charges normally again. Off asks first and ends a running protection at once; off and hot, a *HOT, no protection* warning and nothing else. |
 | **Preview on always** | On / Off | Off | The preview runs even behind the screensaver, so a tap shows the picture at once; switching it on starts the preview and the Preview bar reads *ON · ALWAYS*. Costs CPU and heat; heat protection switches it off until charging resumes. |
 
 The **Screensaver** bar on the main screen (on by default) is the former *Black screen while streaming*: brightness to

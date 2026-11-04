@@ -11,6 +11,10 @@ Surveillance Station, or a player such as VLC, can pull over the home Wi-Fi or a
 ready-built (see [[Installation]]). Since 1.1.1 changes need the login over the USB cable too; since 1.2 a new password
 needs at least 8 characters.
 
+**New in 1.4.1**: fixes for a blurred picture after *Focus once* (repaired by itself when the app opens), the Heat
+protection switch now ends a running protection at once, and the phone no longer stays at 1080p after Safe mode. See
+the [release notes](https://github.com/ClodeMaxxing/W10MSecurityCam/releases/tag/v1.4.1).
+
 **New in 1.3** (feature parity with W10MWebCam and W10MDashcam): the battery tile turns red the moment the battery drains
 on a "Charging" phone (PC USB port), with a charger-insufficient notice; a three-level Temp badge; a chime and vibration
 for heat protection; service pills under the start button; web, log and stats page switches with a new stats page
